@@ -7,6 +7,7 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.MenuItemCompat;
@@ -267,6 +268,8 @@ public class ArticleReaderActivity extends AppCompatActivity {
   }
 
   private class HNReaderWebViewClient extends WebViewClient {
+    private static final String TAG = "HNReaderWebViewClient";
+
     @Override
     public void onPageStarted(WebView view, String url, Bitmap favicon) {
       setShowRefreshing(true);
@@ -281,6 +284,13 @@ public class ArticleReaderActivity extends AppCompatActivity {
       mWebViewIsLoading = false;
 
       super.onPageFinished(view, url);
+    }
+
+    @Override
+    public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+      Log.w(TAG, "Article load failed " + errorCode + ": " + description + " @ " + failingUrl);
+      setShowRefreshing(false);
+      mWebViewIsLoading = false;
     }
 
     @Override
